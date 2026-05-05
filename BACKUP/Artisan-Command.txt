@@ -1,0 +1,166 @@
+composer create-project laravel/laravel test-app --prefer-dist
+
+composer require laravel/ui
+
+php artisan ui bootstrap
+
+php artisan ui bootstrap --auth
+
+npm install
+
+npm run dev
+-------------------------------------------------------------------------------------------------
+
+php artisan cache:clear
+php artisan route:clear
+php artisan config:clear
+php artisan view:clear
+
+php artisan optimize:clear
+
+composer dump-autoload
+
+MIGRATION COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan migrate:refresh
+
+php artisan make:migration create_app_error_table --create=app_error
+
+php artisan make:migration create_post_category_table --create=post_category
+php artisan make:migration create_posts_table --create=posts
++----------------------------------------------------------------------------------------------+
+| php artisan make:migration change_meta_eng_title_to_meta_title_on_posts_table --table=posts
+| php artisan make:migration change_meta_eng_keyword_to_meta_keyword_on_posts_table --table=posts
+| php artisan make:migration change_meta_eng_desc_to_meta_desc_on_posts_table --table=posts
++----------------------------------------------------------------------------------------------+
+
+php artisan make:migration create_gallery_category_table --create=gallery_category
+php artisan make:migration create_gallery_images_table --create=gallery_images
+
+php artisan make:migration create_booking_info_table --create=booking_info
+
+------------------------------------------------------------------------------------------------
+MODELS COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:model Post/PostCategory -mcrfs
+php artisan make:model Post/Post
+php artisan make:model Gallery/Album
+php artisan make:model Gallery/AlbumImage
+
+------------------------------------------------------------------------------------------------
+CONTROLLER COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:controller Frontend/FrontendController
+php artisan make:controller Frontend/bookingController --invokable
+
+
+php artisan make:controller Backend/Post/PostCategoryController --resource
+php artisan make:controller Backend/Post/PostController --resource
+
+php artisan make:controller Backend/Gallery/AlbumController --resource
+php artisan make:controller Backend/Gallery/AlbumImageController --resource
+
+php artisan make:controller Backend/Booking/BookingInfoController --resource
+
+------------------------------------------------------------------------------------------------
+SEEDER COMMAND
+------------------------------------------------------------------------------------------------
+ডাটাবেসে নির্দিষ্ট ডাটা ইনসার্ট করতে চান যা ডেভেলপমেন্ট বা টেস্টিং এর জন্য প্রয়োজন।
+php artisan db:seed
+php artisan db:seed --class=PostCategorySeeder
+
+php artisan make:seeder UserSeeder
+php artisan make:seeder PostCategorySeeder
+php artisan make:seeder PostSeeder
+
+------------------------------------------------------------------------------------------------
+FACTORY COMMAND
+------------------------------------------------------------------------------------------------
+অনেকগুলো রেকর্ড তৈরি করতে চান এবং সেই রেকর্ডগুলো ফেক ডাটা দিয়ে পূর্ণ করতে চান।
+
+php artisan make:factory Post/PostCategoryFactory
+php artisan make:factory Post/PostFactory
+
+------------------------------------------------------------------------------------------------
+UNIT TESTING COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:test PostCategoryTest --unit
+php artisan make:test PostTest --unit
+
+------------------------------------------------------------------------------------------------
+COMPONENT COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:component ModelComponent
+php artisan make:component Frontend/CategoryComponent
+
+------------------------------------------------------------------------------------------------
+FORM REQUEST COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:request Post/PostCategoryRequest
+php artisan make:request Post/PostRequest
+
+------------------------------------------------------------------------------------------------
+TRAITS COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:trait Traits/AppErrorsTrait
+php artisan make:trait ImageUploadTrait
+
+------------------------------------------------------------------------------------------------
+UNIT & FEATURE TEST COMMAND
+------------------------------------------------------------------------------------------------
+
+php artisan make:test PostControllerTest
+
+php artisan make:test PostCategoryTest --unit
+php artisan make:test PostTest --unit
+
+
+php artisan test
+
+
+------------------------------------------------------------------------------------------------
+Email 
+------------------------------------------------------------------------------------------------
+
+php artisan make:mail WelcomeUserMail
+
+php artisan make:mail PasswordChangedMail
+
+
+১. কিউ (Queue) সমস্যা (সবচেয়ে কমন কারণ)
+আপনি কোডে implements ShouldQueue ব্যবহার করেছেন। লারাভেলে যখন কোনো মেইল ShouldQueue ব্যবহার করে, তখন সেটি সরাসরি না পাঠিয়ে ডাটাবেস বা অন্য কোনো কিউ ড্রাইভারের জন্য জমা করে রাখে।
+
+সমাধান:
+যদি আপনি কিউ ব্যবহার করতে না চান, তবে ক্লাস থেকে implements ShouldQueue এবং use Queueable; বাদ দিন।
+
+আর যদি কিউ ব্যবহার করতে চান, তবে টার্মিনালে এই কমান্ডটি রান করে রাখুন:
+
+php artisan queue:work
+
+
+
+
+
+
+
+
+
+
+
+php artisan storage:link
+
+Storage::delete('public/logo.png');
+
+$request->image->storeAs('/images', 'logo.webp');
+
+Route::get('storage-link', function () {
+    Artisan::call('storage:link');
+    return 'Done';
+});

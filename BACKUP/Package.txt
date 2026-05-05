@@ -1,0 +1,7 @@
+ Intervention Image with Laravel
+ ------------------------------------------------------------------
+ composer require intervention/image-laravel
+
+ php artisan vendor:publish --provider="Intervention\Image\Laravel\ServiceProvider"
+
+ 

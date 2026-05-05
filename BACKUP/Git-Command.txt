@@ -1,0 +1,50 @@
+
+# git init
+
+git add .
+
+git commit -m "Destination title update and total hits problem solved"
+
+git branch -M main
+
+# git remote add origin git@github.com:saifulprog/Learning.git
+
+git push -u -f origin main
+
+----------------------------------------------------------
+REMOVE DIRECTORY FROM GITHUBclear
+
+----------------------------------------------------------
+git rm -r public/media
+
+git commit -m "Remove git rm -r media file from public folder"
+
+git push -u -f origin main
+
+----------------------------------------------------------
+RETURN DELETED FILE & FOLDER FROM GITHUB
+----------------------------------------------------------
+গিট লগ ব্যবহার করে ডিলিট হওয়া ফাইলের কমিট আইডি খুঁজে বের করার কম্যান্ড। 
+git log -- public/media
+
+git checkout 0495252678c833c0dfe166f73681a0a3a9a67e5a -- public/media
+
+----------------------------------------------------------
+create a new repository on the command line
+----------------------------------------------------------
+echo "# Learning" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:saifulprog/Learning.git
+git push -u origin main
+
+----------------------------------------------------------
+push an existing repository from the command line
+----------------------------------------------------------
+
+git remote add origin git@github.com:saifulprog/Learning.git
+git branch -M main
+git push -u origin main
+
